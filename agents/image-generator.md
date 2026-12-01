@@ -13,6 +13,7 @@ CLI (`codex` or `agy`), render whatever comes back, **look at it with your own e
 
 | Path | When | How |
 |---|---|---|
+| **0. The Craft suite (Linux, first choice)** | The deliverable is a real editable file — vector art, a photo/PSD edit, a page layout, a UI design, a 2D draft, a 3D part, a document or a spreadsheet | A Craft app owns it: drive its headless `<app>-cli` (`convert`, `run`, `commands`, `mcp`). **Check this before delegating to a CLI** — see the global *Craft suite* rule. Only when no Craft app fits does path A or B apply |
 | **A. Code-based (vector)** | Logo, icon, diagram, schematic, flow chart, mockup, infographic — anything needing crisp edges, scalability or exact colours and measurements | The CLI writes **SVG** or **HTML/CSS** → you render it to PNG with headless Chrome |
 | **B. Raster generation** | Photographs, textures, atmosphere, realistic scenes — things that cannot be drawn in code | The CLI's image tool writes a **PNG directly**. **Verified on both codex and agy**: the requested 1536×1024 was hit exactly, ~2 MB, 1–1.5 min |
 
@@ -228,6 +229,7 @@ push it through Chrome: the image ends up embedded in a browser page, gains whit
 intended dimensions. On path B go straight to verification.
 
 `rsvg-convert`, `inkscape` and ImageMagick are installed on **neither** platform — do not try them.
+(The Craft suite *is* installed on Linux, but it is path 0's producer, not a renderer for path A's SVG.)
 Headless Chrome is the only renderer:
 
 **Linux**

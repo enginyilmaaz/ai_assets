@@ -62,6 +62,16 @@
       "desc_tr": "Gereken tool/paketi sisteme değil projenin tools/ klasörüne kur; iş bitince silinsin mi diye sor."
     },
     {
+      "id": "craft-suite",
+      "file": "rules/craft-suite.md",
+      "icon": "design_services",
+      "order": 51,
+      "name_en": "Craft suite first",
+      "name_tr": "Önce Craft suite",
+      "desc_en": "Produce drawings, logos, layouts, CAD, 3D, documents and spreadsheets with the installed Craft apps over their headless *-cli or MCP server, confined to the work folder; AI raster generation is only the fallback for what cannot be drawn.",
+      "desc_tr": "Çizim, logo, mizanpaj, CAD, 3D, doküman ve tabloları kurulu Craft uygulamalarının headless *-cli veya MCP sunucusu ile üret, iş klasörüne hapsederek; AI görsel üretimi yalnızca çizilemeyecek şeyler için yedek."
+    },
+    {
       "id": "respect-structure",
       "file": "rules/respect-structure.md",
       "icon": "travel_explore",

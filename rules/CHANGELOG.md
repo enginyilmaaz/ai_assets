@@ -2,6 +2,11 @@
 
 All notable changes to the global rules catalog are documented here.
 
+## [1.23.0] - 2026-12-01
+
+### Added
+- Rule: `craft-suite` (Craft suite — drive the installed app, don't generate a picture of it) — when the deliverable is a drawing, illustration, logo, icon, photo edit, page layout, UI design, 2D draft, 3D part, document, spreadsheet or motion graphic, the installed Craft App Suite comes before any AI image generation, because an AI raster is only a *picture of* a logo: no paths, no layers, no named dimensions, no editable text, nothing anyone can open and carry on from. The rule maps each deliverable to the app that owns it (VectorCraft, PhotoCraft, FigCraft, DesignCraft, CADCraft, SolidCraft, WordCraft, GridCraft, EffectCraft) and to that app's headless `*-cli`, so nothing needs a display. `<app>-cli commands` prints the command catalogue as JSON, to be read rather than guessed at, and `run` replays those ids from `--cmd 'id={json}'` or a JSON-lines script, making a multi-step edit one deterministic, reviewable run. `<app>-cli mcp` serves MCP on stdio for exploratory work, headless or `--connect`-bridged to a window already open, registered per session rather than permanently, since a permanent registration loads that server's tools into every later session. Automated runs are confined to the work folder, and the rule is explicit that the flag is not the same everywhere — the ArtCraft apps take `--automation-read-root` / `--automation-write-root`, SolidCraft takes `--allow-path` — so `--help` is read instead of assumed. The GUI's `--control <port>` JSON-lines channel is reserved for when the running app is the point, with the caveats that these are desktop apps falling back to a software rasterizer without a GPU and that `--help` is not universal. A window a run opened is closed again, and a window the person opened is never driven. Each app's own `/usr/share/doc/<app>/README.md` (plus `control-protocol.md` and `mcp.md` where shipped) is read before a first non-trivial run. A missing app is a question — stop and ask whether to install it or fall back — never a quiet downgrade into whatever else is at hand. AI raster generation remains the fallback for what genuinely cannot be drawn: photographs, textures, atmosphere, realistic scenes.
+
 ## [1.22.0] - 2026-11-18
 
 ### Added

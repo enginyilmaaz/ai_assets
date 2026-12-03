@@ -1,5 +1,6 @@
 ---
 name: devam
+version: 1.000
 description: Resume an earlier Claude Code session — list past sessions across ALL projects (title · topic · last activity · project), let the user pick one, and continue where they left off in the CURRENT session. `/devam <id>` loads a session directly; `/devam <keyword>` searches session titles. Usage examples - "resume session", "continue previous session", "list my old chats", "reopen an old session", "eski sohbete devam et", "oturuma devam", "oturumları listele", "kaldığım yerden devam et", "önceki sohbeti aç".
 allowed-tools: Bash, Read, Write
 argument-hint: "[session-id | search-keyword] (empty → interactive list)"

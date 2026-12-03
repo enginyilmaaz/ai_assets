@@ -1,5 +1,6 @@
 ---
 name: whatsapp
+version: 1.000
 description: Read and send WhatsApp messages in a group or chat from the conversation, on demand - pull what a team wrote, ask them a question, wait for the reply, and follow up or drop it. Replaces copy-pasting chat messages into Claude by hand. Also sends code snippets as formatted blocks and files as attachments (PDF, image, document). Usage examples - "ask the group where they did that", "what did the team write in the group", "send this snippet to the group", "reply to his message", "wait for his answer", "gruba sor", "grupta ne yazmislar", "ekibe sor ve cevabini bekle", "su kodu gruba gonder", "mesajina cevap yaz", "whatsapp grubundan oku", "pdf gonder", "resim gonder", "dosya gonder". Drives a real WhatsApp account through whatsapp-web.js (unofficial); every opening message is previewed and confirmed before it is sent.
 allowed-tools: Bash, Read
 argument-hint: [which chat, and what to ask or read]

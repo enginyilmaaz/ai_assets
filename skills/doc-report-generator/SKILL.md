@@ -1,5 +1,6 @@
 ---
 name: doc-report-generator
+version: 1.000
 description: Produce a Word report that follows a formal writing guide — A4 with a 3.5 cm binding margin, Times New Roman 12 pt, 1.5 line spacing, numbered headings, numbered figure and table captions, roman-then-arabic page numbers and an APA reference list — from a JSON spec, then verify the result against those rules and render it to PDF. Use when asked for a report, thesis, manual or technical document in a formal/academic layout, when a .docx must match a style guide, or when an existing document has to be rebuilt to that standard. Triggers - "rapor üret", "tez formatında", "APA stilinde", "şablona göre doküman", "akademik format", "kılavuza uygun rapor", "generate a report", "APA style document", "format this to the thesis guide", "rebuild this manual".
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---

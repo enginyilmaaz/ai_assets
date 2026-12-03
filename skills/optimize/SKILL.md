@@ -1,5 +1,6 @@
 ---
 name: optimize
+version: 1.000
 description: Code performance optimization - Reduce O(n²) to O(n), eliminate redundant loops, optimize database queries, Map/Set lookups, batch operations. Usage examples - 'optimize this code', 'reduce complexity', 'performans iyileştir', 'kodu optimize et'
 allowed-tools: Read, Edit, Bash, Grep, Glob, Agent
 argument-hint: [file or code to optimize]

@@ -1,5 +1,6 @@
 ---
 name: commit
+version: 1.000
 description: Git commit, pull, push workflow - Smart commit with auto-pull, stash handling, conflict detection, logical commit splitting, and optional CHANGELOG/README updates. Usage examples - 'commit changes', 'commit and push', 'commitle', 'pushla', 'commit at'
 argument-hint: [optional commit message or description]
 ---

@@ -1,5 +1,6 @@
 ---
 name: analyze
+version: 1.000
 description: Code quality & performance analysis — Read-only audit with Big-O complexity, anti-patterns, good patterns, and scoreboard. Works on any project. Usage examples - 'analyze this file', 'analyze src/', 'analiz et', 'kodu analiz et', 'review performance'
 allowed-tools: Read, Bash, Grep, Glob, Agent
 argument-hint: [file, folder, or description to analyze]

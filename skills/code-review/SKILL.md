@@ -1,5 +1,6 @@
 ---
 name: code-review
+version: 1.000
 description: Code review based on the project coding standards - Naming conventions, coding practices, file structure, readability checks. Usage examples - 'review this code', 'check naming conventions', 'review my changes', 'kod kontrolu yap'
 allowed-tools: Read, Edit, Bash, Grep, Glob, Agent
 argument-hint: [file or description to review]

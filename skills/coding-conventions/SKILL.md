@@ -1,5 +1,6 @@
 ---
 name: coding-conventions
+version: 1.000
 description: Proactively apply the project coding standards WHILE writing code - naming, new-file placement, readability, modularity, SOLID, design patterns, max file/line size, English comments. Invoke BEFORE and WHILE creating or editing ANY code in any stack (.NET/C#, Angular, Node/TS, etc.). Usage examples - writing new code, creating a file, adding a function/class/endpoint/component, implementing a feature, refactoring; 'kod yaz', 'yeni dosya olustur', 'fonksiyon ekle', 'class ekle', 'feature yaz', 'endpoint ekle', 'component olustur'.
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent
 ---

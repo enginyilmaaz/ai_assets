@@ -29,8 +29,43 @@ install_group() {  # $1 = absolute source dir, $2 = ~/.claude subdir, $3 = label
   for item in "$src"/*/; do
     [ -e "$item" ] || continue
     local base; base="$(basename "$item")"
+    # A skill may carry an installed node_modules that the repo deliberately does not. The
+    # wipe-and-copy below would delete it on every deploy and leave the skill unable to run, so
+    # every node_modules under the installed copy is set aside and put back. No skill in this
+    # tier carries one today - sm_ai_private_assets' soft-db and avatec-rapor do, which is where
+    # this was first needed - and it is kept identical here so the first one that does still works.
+    #
+    # AT ANY DEPTH, deliberately: a skill may keep its driver at its root or under a subfolder,
+    # and a version of this that only looked at the root quietly deleted the second one.
+    local keep=""
+    local nm
+    if [ -d "$dest/$base" ]; then
+      local found
+      found="$(cd "$dest/$base" && find . -type d -name node_modules -prune 2>/dev/null)"
+      if [ -n "$found" ]; then
+        keep="$(mktemp -d)"
+        printf '%s\n' "$found" | while IFS= read -r nm; do
+          [ -n "$nm" ] || continue
+          run mkdir -p "$keep/$(dirname "$nm")"
+          run mv "$dest/$base/$nm" "$keep/$nm"
+        done
+      fi
+    fi
     run rm -rf "$dest/$base"
     run cp -a "$item" "$dest/$base"
+    if [ -n "$keep" ]; then
+      (cd "$keep" && find . -type d -name node_modules -prune 2>/dev/null) | while IFS= read -r nm; do
+        [ -n "$nm" ] || continue
+        run mkdir -p "$dest/$base/$(dirname "$nm")"
+        # The destination is cleared first. A repo working tree can carry its own stray
+        # node_modules from an old install (untracked, and gitignored), cp -a brings it along, and
+        # moving onto a directory that exists nests one inside the other instead of replacing it.
+        # The preserved copy is the one that was actually working, so it wins.
+        run rm -rf "$dest/$base/$nm"
+        run mv "$keep/$nm" "$dest/$base/$nm"
+      done
+      rm -rf "$keep"
+    fi
     echo "  + $2/$base"
     n=$((n + 1))
   done

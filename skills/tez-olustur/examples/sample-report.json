@@ -46,7 +46,7 @@
       "heading": "Figures and Tables",
       "content": [
         "A figure is centred and its caption sits underneath it; a table caption sits above the table. Both are numbered by chapter.",
-        { "figure": { "number": "1.1", "caption": "Sample figure placed by the generator.", "image": "FIGURE_PLACEHOLDER", "width_cm": 8 } },
+        { "figure": { "number": "1.1", "caption": "Sample figure placed by the generator.", "image": "examples/sample-figure.png", "width_cm": 8 } },
         { "table": { "number": "1.1", "caption": "Sample table with a header row.", "rows": [["Parameter", "Value", "Unit"], ["Supply voltage", "12 – 24", "V DC"], ["Operating temperature", "-15 – +55", "°C"]], "width_cm": 14 } }
       ]
     },

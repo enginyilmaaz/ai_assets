@@ -1,11 +1,11 @@
 ---
-name: doc-report-generator
-version: 1.000
-description: Produce a Word report that follows a formal writing guide — A4 with a 3.5 cm binding margin, Times New Roman 12 pt, 1.5 line spacing, numbered headings, numbered figure and table captions, roman-then-arabic page numbers and an APA reference list — from a JSON spec, then verify the result against those rules and render it to PDF. Use when asked for a report, thesis, manual or technical document in a formal/academic layout, when a .docx must match a style guide, or when an existing document has to be rebuilt to that standard. Triggers - "rapor üret", "tez formatında", "APA stilinde", "şablona göre doküman", "akademik format", "kılavuza uygun rapor", "generate a report", "APA style document", "format this to the thesis guide", "rebuild this manual".
+name: tez-olustur
+version: 1.001
+description: Produce a Word document in a formal ACADEMIC layout from a JSON spec — A4 with a 3.5 cm binding margin, Times New Roman 12 pt, 1.5 line spacing, numbered headings, numbered figure and table captions, roman-then-arabic page numbers and an APA reference list — then verify the result against those rules and render it to PDF. Use when a thesis, dissertation or academic document is asked for, when a .docx must match a named style or writing guide, or when an existing document has to be rebuilt to that standard. **It is not for an ordinary report** — a plain "write me a report" wants none of a binding margin, roman front matter or an APA list, and reaching for this skill there produces a thesis nobody asked for. Triggers - "tez oluştur", "tez formatında", "APA stilinde", "akademik format", "yazım kılavuzuna uygun", "şablona göre doküman", "thesis format", "APA style document", "format this to the thesis guide", "rebuild this to the style guide".
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
-# Report generator (writing-guide layout)
+# Thesis / academic document generator (writing-guide layout)
 
 Builds a `.docx` whose layout follows `templates/writing-guide.docx`, checks the result
 against that guide, and renders it to PDF so it can be looked at.

@@ -11,26 +11,9 @@ PROJECTS="${CLAUDE_PROJECTS_DIR:-$HOME/.claude/projects}"
 
 encode() { printf '%s' "$1" | sed 's/[^a-zA-Z0-9]/-/g'; }
 
-# Git Bash rewrites any argument or environment value that looks like a POSIX
-# path into a Windows one before it reaches a native program such as py.exe.
-# That is wanted for the file we open, and wrong for the two path STRINGS we
-# search and replace inside the transcript: translated, they no longer match
-# the text in the file, so the rewrite silently replaces nothing. Hex does not
-# look like a path, so it crosses the boundary untouched.
-hex() { printf '%s' "$1" | od -An -v -tx1 | tr -d ' \n'; }
-
 die() { echo "hata: $*" >&2; exit 1; }
 
-# Windows Python launcher is py -3; every other platform keeps python3.
-# -X utf8 is not cosmetic: Python on Windows encodes stdout with the ANSI code
-# page (cp1252 on a Turkish install), so the first Turkish character in a
-# progress line raises UnicodeEncodeError and takes the whole move down. UTF-8
-# mode is the default everywhere this script already worked, so it changes
-# nothing on Linux or macOS.
-PYTHON=(python3 -X utf8)
-if [ "${OS:-}" = "Windows_NT" ] && command -v py >/dev/null 2>&1; then
-  PYTHON=(py -3 -X utf8)
-fi
+PYTHON=(python3)
 
 # --- selftest: round-trip a fake session through the mover -------------------
 if [ "${1:-}" = "--selftest" ]; then
@@ -49,13 +32,10 @@ if [ "${1:-}" = "--selftest" ]; then
   "$0" sess-1 "$NEWP" >/dev/null
 
   DST="$CLAUDE_PROJECTS_DIR/$(encode "$NEWP")"
-  # Check the decoded records, not the raw text: a path holding a backslash
-  # is stored escaped, and grep would read the backslash as a regex escape.
-  "${PYTHON[@]}" - "$DST/sess-1.jsonl" "$(hex "$OLDP")" "$(hex "$NEWP")" <<'PYCHECK' || die "selftest: rewrite hatalı"
+  # Check the decoded records, not the raw text: a path is stored JSON-escaped.
+  "${PYTHON[@]}" - "$DST/sess-1.jsonl" "$OLDP" "$NEWP" <<'PYCHECK' || die "selftest: rewrite hatalı"
 import json, sys
-target, old_hex, new_hex = sys.argv[1:4]
-old_path = bytes.fromhex(old_hex).decode('utf-8')
-new_path = bytes.fromhex(new_hex).decode('utf-8')
+target, old_path, new_path = sys.argv[1:4]
 rows = []
 with open(target, encoding='utf-8') as handle:
     for line in handle:
@@ -134,18 +114,16 @@ echo "yol    : $OLD_PATH  ->  $DEST_PATH"
 [ "$DRY" = 1 ] && { echo "(dry-run — hiçbir şey yazılmadı)"; exit 0; }
 
 # --- move -------------------------------------------------------------------
-# The rewrite runs per JSON record, not over the raw file text. A Windows path
+# The rewrite runs per JSON record, not over the raw file text. A path
 # is full of backslashes: the transcript stores them escaped (C:\\Users\\...)
 # while OLD_PATH holds them raw (C:\Users\...), so a text-level sed matches
 # nothing and moves the transcript with every path still pointing at the old
-# directory. Backslashes are escape characters to sed on top of that.
+# directory.
 mkdir -p "$DEST_DIR"
-"${PYTHON[@]}" - "$SRC_FILE" "$(hex "$OLD_PATH")" "$(hex "$DEST_PATH")" "$DEST_DIR/$SID.jsonl" <<'PYMOVE'
+"${PYTHON[@]}" - "$SRC_FILE" "$OLD_PATH" "$DEST_PATH" "$DEST_DIR/$SID.jsonl" <<'PYMOVE'
 import json, sys
 
-source, old_hex, new_hex, target = sys.argv[1:5]
-old_path = bytes.fromhex(old_hex).decode('utf-8')
-new_path = bytes.fromhex(new_hex).decode('utf-8')
+source, old_path, new_path, target = sys.argv[1:5]
 
 def swap(value):
     if isinstance(value, str):
@@ -179,10 +157,9 @@ chmod 600 "$DEST_DIR/$SID.jsonl"
 [ -d "$SRC_DIR/memory" ]   && { mkdir -p "$DEST_DIR/memory"; cp -rn "$SRC_DIR/memory/." "$DEST_DIR/memory/" 2>/dev/null || true; }
 
 # --- verify: valid JSON + no stale paths (the check that fails if logic breaks)
-"${PYTHON[@]}" - "$DEST_DIR/$SID.jsonl" "$(hex "$OLD_PATH")" <<'PYVERIFY'
+"${PYTHON[@]}" - "$DEST_DIR/$SID.jsonl" "$OLD_PATH" <<'PYVERIFY'
 import json, sys
-target, old_hex = sys.argv[1:3]
-old_path = bytes.fromhex(old_hex).decode('utf-8')
+target, old_path = sys.argv[1:3]
 n = bad = stale = 0
 with open(target, encoding='utf-8', errors='replace') as handle:
     for line in handle:
@@ -194,7 +171,7 @@ with open(target, encoding='utf-8', errors='replace') as handle:
             bad += 1
             if old_path in line: stale += 1
             continue
-        # Search the decoded values, so an escaped Windows path is caught too.
+        # Search the decoded values, so an escaped path is caught too.
         if old_path in json.dumps(row, ensure_ascii=False, separators=(',', ':')): stale += 1
 print(f"doğrulama: {n} satır, {bad} bozuk JSON, {stale} eski yol")
 sys.exit(1 if (bad or stale) else 0)

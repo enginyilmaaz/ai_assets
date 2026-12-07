@@ -64,11 +64,7 @@ function main() {
     out.push('already made, an approach they rejected — search that file instead of guessing or');
     out.push('asking again. NEVER read it whole: it can hold ~1M tokens and would refill this');
     out.push('context in one shot. Search it and keep only what matched:');
-    if (process.platform === 'win32') {
-      out.push("  Select-String -Pattern '<term>' -Path '" + transcript + "' | Select-Object -Last 15");
-    } else {
-      out.push("  grep -h -i -- '<term>' '" + transcript + "' | tail -15 | cut -c1-300");
-    }
+    out.push("  grep -h -i -- '<term>' '" + transcript + "' | tail -15 | cut -c1-300");
   }
 
   out.push('');

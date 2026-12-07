@@ -230,6 +230,16 @@
       "name_tr": "Compact — transcript'ten geri al",
       "desc_en": "After a compaction the conversation is gone from context but still on disk; search the session transcript for a missing detail instead of guessing, and never load it whole.",
       "desc_tr": "Compact sonrası sohbet bağlamdan düşer ama diskte durur; eksik bir detayı tahmin etmek yerine session transcript'inde ara, dosyayı asla baştan yükleme."
+    },
+    {
+      "id": "work-ledger",
+      "file": "rules/work-ledger.md",
+      "icon": "checklist",
+      "order": 123,
+      "name_en": "Work ledger — write it down as it happens",
+      "name_tr": "İş kaydı — olurken yaz",
+      "desc_en": "Open a ledger before multi-step work and keep it current: what was asked, what is done with dates, what remains, what was finished and later turned out wrong, and the decisions taken on the user’s behalf. Durable facts go to session memory; secret values go to neither.",
+      "desc_tr": "Çok adımlı işe başlamadan bir kayıt dosyası aç ve güncel tut: istenen, tarihiyle yapılan, kalan, yapıldı ama sonradan hatalı çıkan, ve kullanıcı adına alınan kararlar. Kalıcı gerçekler session memory’ye yazılır; sır değerleri hiçbirine yazılmaz."
     }
   ]
 }

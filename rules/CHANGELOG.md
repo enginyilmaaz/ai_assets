@@ -2,6 +2,14 @@
 
 All notable changes to the global rules catalog are documented here.
 
+## [1.24.0] - 2026-12-07
+
+### Added
+- `work-ledger` — write the work down as it happens: requested, done with dates, remaining, done-but-wrong, and the decisions taken on the user's behalf. Durable operational facts go to session memory the moment they are learned, and a secret value goes into neither the ledger nor memory — only a pointer to where it already lives.
+
+### Changed
+- `spec-files` — carved out the ledger, which the delete-when-finished rule would otherwise sweep away.
+
 ## [1.23.0] - 2026-12-01
 
 ### Added

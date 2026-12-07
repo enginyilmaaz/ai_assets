@@ -1,6 +1,6 @@
 ---
 name: commit
-version: 1.000
+version: 1.010
 description: Git commit, pull, push workflow - Smart commit with auto-pull, stash handling, conflict detection, logical commit splitting, and optional CHANGELOG/README updates. Usage examples - 'commit changes', 'commit and push', 'commitle', 'pushla', 'commit at'
 argument-hint: [optional commit message or description]
 ---
@@ -59,19 +59,16 @@ Resolve `NAME` and `EMAIL` **field by field**, in this strict priority order:
 
    When this last-resort tier is used, WARN the user (e.g. "Git has no configured identity; falling back to the &lt;tool&gt; login &lt;name&gt; &lt;email&gt;. Run `git config --global user.name/user.email` to set a permanent identity.") and do **NOT** write to git config automatically.
 
-Reference snippet (Linux/macOS and native Windows PowerShell):
+Reference snippet:
 
 ```bash
-NAME="$(node ~/.claude/skills/commit/identity.mjs --name)"
-EMAIL="$(node ~/.claude/skills/commit/identity.mjs --email)"
+NAME="$(git config --global user.name)";  EMAIL="$(git config --global user.email)"
+[ -n "$NAME" ]  || NAME="$(git config user.name)"
+[ -n "$EMAIL" ] || EMAIL="$(git config user.email)"
+# last resort only, and warn the user when this tier is used:
+[ -n "$NAME" ]  || NAME="$(jq -r '.oauthAccount.displayName // empty' ~/.claude.json 2>/dev/null)"
+[ -n "$EMAIL" ] || EMAIL="$(jq -r '.oauthAccount.emailAddress // empty' ~/.claude.json 2>/dev/null)"
 ```
-
-```powershell
-$NAME = node "$HOME/.claude/skills/commit/identity.mjs" --name
-$EMAIL = node "$HOME/.claude/skills/commit/identity.mjs" --email
-```
-
-`identity.mjs` implements the global → local → AI-app fallback order, prints the required warning only when the fallback is used, and never writes git configuration or invokes a shell-specific JSON tool.
 
 Keep `NAME` / `EMAIL` for Step 5 — every commit in this run is authored with them.
 
@@ -127,23 +124,13 @@ git pull origin <current-branch>
 For each logical group of changes:
 
 1. Stage only the relevant files (include CHANGELOG.md/README.md if updated): `git add <specific files>`
-2. Commit with a clear message, forcing the identity resolved in **Step 0** via inline env vars (these outrank any ambient `-c user.*` or config an AI tool may have injected). Use stdin instead of a heredoc so the same command works on every platform:
+2. Commit with a clear message, forcing the identity resolved in **Step 0** via inline env vars (these outrank any ambient `-c user.*` or config an AI tool may have injected). Use stdin instead of a heredoc:
 
 ```bash
 printf '%s\n' 'Short summary of the change (max ~72 chars)' '' 'Optional details if needed, explaining why or providing context.' | \
   GIT_AUTHOR_NAME="$NAME" GIT_AUTHOR_EMAIL="$EMAIL" \
   GIT_COMMITTER_NAME="$NAME" GIT_COMMITTER_EMAIL="$EMAIL" \
   git commit -F -
-```
-
-```powershell
-$summary = 'Short summary of the change (max ~72 chars)'
-$details = 'Optional details if needed, explaining why or providing context.'
-$env:GIT_AUTHOR_NAME = $NAME
-$env:GIT_AUTHOR_EMAIL = $EMAIL
-$env:GIT_COMMITTER_NAME = $NAME
-$env:GIT_COMMITTER_EMAIL = $EMAIL
-"$summary`n`n$details" | git commit -F -
 ```
 
 ### Step 6: Push (only if requested)

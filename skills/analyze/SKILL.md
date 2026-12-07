@@ -1,6 +1,6 @@
 ---
 name: analyze
-version: 1.000
+version: 1.001
 description: Code quality & performance analysis — Read-only audit with Big-O complexity, anti-patterns, good patterns, and scoreboard. Works on any project. Usage examples - 'analyze this file', 'analyze src/', 'analiz et', 'kodu analiz et', 'review performance'
 allowed-tools: Read, Bash, Grep, Glob, Agent
 argument-hint: [file, folder, or description to analyze]
@@ -38,16 +38,6 @@ For detailed pattern definitions see: [analysis-patterns.md](analysis-patterns.m
     desc=$(sed -n 's/^description:[[:space:]]*//p' "$d/SKILL.md" 2>/dev/null | head -1)
     printf '%-28s %s\n' "$name" "${desc:-—}"
   done
-  ```
-  Native Windows (PowerShell):
-  ```powershell
-  Get-ChildItem -Directory "$HOME/.claude/skills" | ForEach-Object {
-    $skill = $_.Name
-    $description = (Get-Content (Join-Path $_.FullName 'SKILL.md') -TotalCount 8 -ErrorAction SilentlyContinue |
-      Select-String '^description:\s*').Line -replace '^description:\s*', ''
-    if (-not $description) { $description = '—' }
-    '{0,-28} {1}' -f $skill, $description
-  }
   ```
 - For large scopes (10+ files), use the Agent tool with multiple parallel agents to speed up analysis
 

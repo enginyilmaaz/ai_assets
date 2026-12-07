@@ -28,5 +28,9 @@
   that is loaded into the context of every later session, and a ledger is often committed. Write
   the **pointer** — "the key is at `~/.smarine/.generic_key`", "the token is encrypted in the
   runner" — never the value. A credential belongs only where it already lives.
-- **A ledger is not a spec.** The rule that deletes a spec when its work is finished does not apply
-  to it: the ledger is the record *of* the work, and its value begins when the work is over.
+- **Delete it when the work is completely finished** — it is scaffolding like any other plan, and
+  the *Specs* rule applies to it. But delete it only after it has been harvested: its durable facts
+  moved into memory, and its record left in git history by the commits it describes. The ledger
+  exists to carry work across a compaction, a crash or a new session; once there is nothing left to
+  carry, the commits are the record and memory holds what outlives them. **A ledger that still
+  lists open items is not finished work** — it stays until they close.

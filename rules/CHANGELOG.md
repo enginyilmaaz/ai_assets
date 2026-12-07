@@ -2,6 +2,12 @@
 
 All notable changes to the global rules catalog are documented here.
 
+## [1.24.1] - 2026-12-07
+
+### Changed
+- `work-ledger` — the ledger **is** deleted when the work is completely finished, like any other scaffolding, but only after it has been harvested: durable facts into memory, record into git history. It exists to carry work across a compaction or a new session, and once there is nothing left to carry the commits are the record. A ledger still listing open items is not finished work.
+- `spec-files` — the ledger carve-out added in 1.24.0 is reverted; the delete-when-finished rule covers it after all.
+
 ## [1.24.0] - 2026-12-07
 
 ### Added

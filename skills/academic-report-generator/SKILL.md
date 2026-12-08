@@ -1,6 +1,6 @@
 ---
-name: tez-olustur
-version: 1.001
+name: academic-report-generator
+version: 1.002
 description: Produce a Word document in a formal ACADEMIC layout from a JSON spec — A4 with a 3.5 cm binding margin, Times New Roman 12 pt, 1.5 line spacing, numbered headings, numbered figure and table captions, roman-then-arabic page numbers and an APA reference list — then verify the result against those rules and render it to PDF. Use when a thesis, dissertation or academic document is asked for, when a .docx must match a named style or writing guide, or when an existing document has to be rebuilt to that standard. **It is not for an ordinary report** — a plain "write me a report" wants none of a binding margin, roman front matter or an APA list, and reaching for this skill there produces a thesis nobody asked for. Triggers - "tez oluştur", "tez formatında", "APA stilinde", "akademik format", "yazım kılavuzuna uygun", "şablona göre doküman", "thesis format", "APA style document", "format this to the thesis guide", "rebuild this to the style guide".
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 ---

@@ -23,7 +23,7 @@ agents/    Claude Code subagents — one <name>.md per agent (frontmatter: name,
 | `commit` | `/commit` | Git workflow — pull, stash, commit, push with smart conflict handling |
 | `coding-conventions` | — (auto) | Proactive coding standards — naming, SOLID, design patterns, file/line limits |
 | `devam` | `/devam` | Resume an earlier Claude Code session — list past sessions (title · last activity · project) and continue where you left off |
-| `tez-olustur` | `/tez-olustur` | Academic/thesis Word document from a JSON spec — writing-guide layout, APA references, verify + render to PDF |
+| `academic-report-generator` | `/academic-report-generator` | Academic/thesis Word document from a JSON spec — writing-guide layout, APA references, verify + render to PDF |
 | `optimize` | `/optimize` | Performance optimization — O(n²)→O(n), N+1 queries, Map/Set, batching |
 | `whatsapp` | `/whatsapp` | Read and send WhatsApp messages in a chat, on demand — pull what a team wrote, ask them a question, wait for the reply, send code and file attachments; every opening message is previewed before it is sent |
 

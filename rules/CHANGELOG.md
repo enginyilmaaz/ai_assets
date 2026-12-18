@@ -2,6 +2,11 @@
 
 All notable changes to the global rules catalog are documented here.
 
+## [1.25.0] - 2026-12-18
+
+### Added
+- `change-impact` — before applying a DB- or backend-touching change the user asked for, lay out its full footprint (migrations/tables/columns/enums/indexes and the endpoints, event/RPC keys, denormalized copies and configs it touches) and wait for approval. A review gate, not an after-the-fact report.
+
 ## [1.24.1] - 2026-12-07
 
 ### Changed

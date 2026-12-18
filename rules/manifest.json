@@ -240,6 +240,16 @@
       "name_tr": "İş kaydı — olurken yaz",
       "desc_en": "Open a ledger before multi-step work and keep it current: what was asked, what is done with dates, what remains, what was finished and later turned out wrong, and the decisions taken on the user’s behalf. Durable facts go to session memory; secret values go to neither.",
       "desc_tr": "Çok adımlı işe başlamadan bir kayıt dosyası aç ve güncel tut: istenen, tarihiyle yapılan, kalan, yapıldı ama sonradan hatalı çıkan, ve kullanıcı adına alınan kararlar. Kalıcı gerçekler session memory’ye yazılır; sır değerleri hiçbirine yazılmaz."
+    },
+    {
+      "id": "change-impact",
+      "file": "rules/change-impact.md",
+      "icon": "difference",
+      "order": 124,
+      "name_en": "Change impact — show the DB + backend footprint first",
+      "name_tr": "Değişiklik etkisi — önce DB + backend ayak izini göster",
+      "desc_en": "Before applying a DB- or backend-touching change the user asked for, lay out its full footprint — migrations, tables, columns, enums, indexes, and the endpoints, event/RPC keys, denormalized copies and configs it touches — and wait for approval. A review gate, not an after-the-fact report.",
+      "desc_tr": "Kullanıcının istediği, DB'ye veya backend'e dokunan bir değişikliği uygulamadan önce tüm ayak izini dök — migration, tablo, kolon, enum, index ve dokunduğu endpoint, event/RPC key, denormalize kopya ve config'ler — ve onay bekle. Sonradan rapor değil, bir inceleme kapısı."
     }
   ]
 }

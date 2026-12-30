@@ -2,6 +2,15 @@
 
 All notable changes to the global rules catalog are documented here.
 
+## [1.26.0] - 2026-12-30
+
+### Added
+- `verify-protocol` — never say a task is done without verifying it: reproduce the problem first, ask if you cannot, proceed without the reproduction only after about 15 minutes with no answer but then verify the result, and never say done when you cannot verify what you did at all.
+
+### Changed
+- `open-produced-files` — when the deliverable is a PDF, produce a real PDF file and never hand over an image of a page in its place; show the PDF beside its source when comparing versions.
+- `compaction-transcript` — generalized beyond compaction: any time you would otherwise say you cannot find something established earlier in the session, search the transcript first and reload from it.
+
 ## [1.25.0] - 2026-12-18
 
 ### Added

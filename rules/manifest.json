@@ -250,6 +250,16 @@
       "name_tr": "Değişiklik etkisi — önce DB + backend ayak izini göster",
       "desc_en": "Before applying a DB- or backend-touching change the user asked for, lay out its full footprint — migrations, tables, columns, enums, indexes, and the endpoints, event/RPC keys, denormalized copies and configs it touches — and wait for approval. A review gate, not an after-the-fact report.",
       "desc_tr": "Kullanıcının istediği, DB'ye veya backend'e dokunan bir değişikliği uygulamadan önce tüm ayak izini dök — migration, tablo, kolon, enum, index ve dokunduğu endpoint, event/RPC key, denormalize kopya ve config'ler — ve onay bekle. Sonradan rapor değil, bir inceleme kapısı."
+    },
+    {
+      "id": "verify-protocol",
+      "file": "rules/verify-protocol.md",
+      "icon": "fact_check",
+      "order": 125,
+      "name_en": "Verify before you call it done",
+      "name_tr": "Bitti demeden önce doğrula",
+      "desc_en": "Never say a task is done without verifying it. Try to reproduce the problem first; if you cannot, ask; if no answer comes in about 15 minutes, proceed without the reproduction but verify the result at the end. If you cannot verify what you did at all, never say done.",
+      "desc_tr": "Bir işi doğrulamadan asla bitti deme. Önce sorunu reproduce etmeyi dene; edemiyorsan sor; ~15 dakikada yanıt gelmezse reproduce olmadan ilerle ama sonucu sonda doğrula. Yaptığını hiçbir şekilde doğrulayamıyorsan asla bitti deme."
     }
   ]
 }

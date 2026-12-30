@@ -1,6 +1,7 @@
 ## Produced files — open them, don't just print a path
 - When a run produces a file whose whole point is to be **looked at** — a design or HTML page, a PDF, a report, a generated image or diagram, a chart, a screenshot that was asked for — open it on the user's screen instead of only naming its path.
 - **PDF → a real PDF application** (the machine's PDF reader or editor), not a browser tab. **Everything else visual — HTML, PNG/JPG/SVG/WebP/GIF, plain text, Markdown → the browser.** Office documents (`.docx`, `.xlsx`, `.pptx`) → the system's default handler.
+- **Asked for a PDF, deliver a real PDF — never an image of one in its place.** When the deliverable is a PDF, produce an actual PDF file and open it as above; do not hand over a rendered picture of a page instead, and when comparing versions show the PDF beside its source.
 - **Resolve the application from the machine, never from memory.** The registered default is not necessarily the right one — a browser is commonly registered for `application/pdf`. Look at what is installed and what is registered (`xdg-mime query default <mime>` on Linux), prefer a dedicated PDF application when one exists, and fall back to the default handler when none does.
 - **Detach it, always.** A GUI application started in the foreground blocks the session and dies with the terminal: Linux `setsid -f <app> <absolute path>`, macOS `open <path>`, Windows `start "" "<path>"`.
 - **Still print the full absolute path in one piece** — opening replaces nothing, and the path is what lets the file be reopened by hand.
